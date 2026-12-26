@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Net Care - نت كير</title>
+<meta name="claude:search" content="نت كير: موقع عربي لمراقبة الشبكات وتشخيص مشاكل الإنترنت في مصر. فيه اختبار سرعة، تشخيص 11 مشكلة، خريطة أعطال المحافظات، مقارنة شركات الإنترنت، تنبيه فاتورة وواتساب، ووضع الأهالي لقفل الأجهزة. تصميم فاتح أبيض وسماوي.">
+<meta name="description" content="نت كير: مراقبة الشبكات وتشخيص مشاكل الإنترنت في مصر، بيشتغل حتى بدون نت.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--b:#0ea5e9;--l:#e0f2fe;--d:#0c4a6e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:#f0f9ff}
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;background:#f0f9ff;color:var(--d);padding:12px;max-width:640px;margin:auto;line-height:1.7}
+.c{background:#fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #0ea5e91f}
+h1{font-size:26px;font-weight:900;color:var(--b)}h2{font-size:19px;margin-bottom:8px}
+button{font:inherit;background:var(--b);color:#fff;border:2px solid var(--b);border-radius:12px;padding:8px 14px;cursor:pointer}
+button.o{background:#fff;color:var(--b)}button:disabled{opacity:.6}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+input,select{font:inherit;width:100%;padding:10px;border:2px solid var(--l);border-radius:12px;margin:6px 0;color:var(--d);background:#fff}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0}nav button{white-space:nowrap}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.i{background:var(--l);border-radius:16px;padding:10px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid var(--l);text-align:center}
+.big{font-size:46px;font-weight:900;color:var(--b);text-align:center}
+.s{display:none}.s.on{display:block}
+.bar{height:10px;background:var(--l);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:var(--b)}
+.bg{background:var(--l);border-radius:20px;padding:2px 12px;font-size:14px}
+ol,ul{padding-inline-start:22px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.dv{display:flex;justify-content:space-between;align-items:center;background:var(--l);border-radius:16px;padding:8px 12px;margin:6px 0}
+</style>
+</head>
+<body>
+
+<div id="lg" class="c">
+  <h1>Net Care - نت كير</h1>
+  <p>سجّل دخولك عشان تتابع شبكتك.</p>
+  <input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+  <input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+  <button onclick="NC.login()">دخول</button>
+  <p id="le"></p>
+</div>
+
+<div id="ap" style="display:none">
+  <div class="c" style="display:flex;justify-content:space-between;align-items:center">
+    <h1>نت كير</h1><span class="bg" id="bg"></span>
+  </div>
+  <nav>
+    <button data-t="sp" onclick="NC.show('sp')">السرعة</button>
+    <button data-t="dg" onclick="NC.show('dg')">التشخيص</button>
+    <button data-t="mp" onclick="NC.show('mp')">الأعطال</button>
+    <button data-t="wa" onclick="NC.show('wa')">واتساب</button>
+    <button data-t="bl" onclick="NC.show('bl')">الفاتورة</button>
+    <button data-t="cm" onclick="NC.show('cm')">الشركات</button>
+    <button data-t="pr" onclick="NC.show('pr')">الأهالي</button>
+    <button data-t="hs" onclick="NC.show('hs')">السجل</button>
+  </nav>
+
+  <div id="sp" class="c s">
+    <h2>اختبار السرعة</h2>
+    <select id="tg"></select>
+    <select id="tc"></select>
+    <div class="big" id="sv">--</div>
+    <div class="bar"><i id="sb"></i></div>
+    <button id="tb" onclick="NC.test()">ابدأ الاختبار</button>
+    <p id="sx" style="margin-top:10px"></p>
+  </div>
+
+  <div id="dg" class="c s">
+    <h2>تشخيص المشكلة</h2>
+    <select id="ds" onchange="NC.dg()"></select>
+    <ol id="dl"></ol>
+    <hr style="border:0;border-top:2px solid var(--l);margin:14px 0">
+    <h2>مشكلتك مش موجودة؟ اكتبها</h2>
+    <input id="pn" maxlength="60" placeholder="اكتب مشكلتك، مثل: النت بيفصل لما الميكروويف يشتغل">
+    <input id="ps" maxlength="120" placeholder="الحل اللي جرّبته (اختياري)">
+    <button onclick="NC.padd()">إضافة للجدول</button>
+    <p id="pm"></p>
+    <div style="overflow-x:auto"><table id="pt"></table></div>
+  </div>
+
+  <div id="mp" class="c s">
+    <h2>خريطة الأعطال</h2>
+    <p>اضغط على محافظتك لو النت عندك واقع.</p>
+    <div class="g" id="mg"></div>
+  </div>
+
+  <div id="wa" class="c s">
+    <h2>تنبيه واتساب</h2>
+    <input id="wn" inputmode="tel" placeholder="رقم الموبايل مثل 01012345678">
+    <div class="row"><button onclick="NC.wsave()">حفظ الرقم</button><button class="o" onclick="NC.wopen()">فتح واتساب</button></div>
+    <p id="wm"></p>
+  </div>
+
+  <div id="bl" class="c s">
+    <h2>تنبيه الفاتورة</h2>
+    <input id="bd" type="date">
+    <button onclick="NC.bsave()">حفظ التاريخ</button>
+    <p id="bm"></p>
+  </div>
+
+  <div id="cm" class="c s">
+    <h2>مقارنة الشركات</h2>
+    <p><b>إنترنت الموبايل (ميجا، تحميل):</b></p>
+    <div style="overflow-x:auto"><table>
+      <tr><th>الشركة</th><th>Opensignal</th><th>nPerf</th><th>الأقوى في</th></tr>
+      <tr><td>WE</td><td>25.5</td><td>24.6</td><td>أسرع تحميل وأعلى ثبات جودة</td></tr>
+      <tr><td>Vodafone</td><td>17.3</td><td>17.8</td><td>تغطية 5G وسرعة الرفع وأقل تأخير</td></tr>
+      <tr><td>Orange</td><td>13.8</td><td>14.7</td><td>اتصال شبه دائم بالشبكة</td></tr>
+    </table></div>
+    <p style="font-size:13px">Opensignal: قياسات من نوفمبر 2025 لـ يناير 2026. nPerf: من أبريل 2025 لـ مارس 2026. وفي Opensignal كانت e& (اتصالات سابقًا) بـ 16.4 ميجا، وهي مش داخلة في الموقع.</p>
+    <p><b>الإنترنت المنزلي (SpeedGEO، اختبارات مستخدمين):</b> Vodafone 20.4 وWE 17.6 وOrange 17.0 ميجا. ده مصدر واحد، فاعتبريه مؤشر مش حكم نهائي.</p>
+    <p><b>الخلاصة:</b> في الموبايل WE الأسرع، وVodafone الأقوى في تغطية 5G وهي الشبكة الأكبر، وOrange الأضعف في مقاييس الجودة. والأفضل عندك بالظبط بتحدده اختباراتك تحت.</p>
+    <p><b>اختباراتك إنتي حسب المحافظة:</b> متوسط نتايج اختباراتك الحقيقية لكل شركة.</p>
+    <div style="overflow-x:auto"><table id="ct"></table></div>
+    <p style="font-size:13px">الأفضل بيظهر لما يبقى عندك اختبارات في المحافظة.</p>
+  </div>
+
+  <div id="pr" class="c s">
+    <h2>وضع الأهالي</h2>
+    <div id="pd"></div>
+    <input id="dn" maxlength="30" placeholder="اسم جهاز جديد، مثل تابلت سارة">
+    <label><input type="checkbox" id="dk" style="width:auto;margin:0 0 0 6px"> يتقفل في وضع المذاكرة</label>
+    <div class="row"><button onclick="NC.add()">إضافة الجهاز</button></div>
+    <p id="dm"></p>
+    <button class="o" id="sm" onclick="NC.study()"></button>
+    <p>وضع المذاكرة بيقفل الأجهزة اللي عليها علامة (مذاكرة).</p>
+  </div>
+
+  <div id="hs" class="c s">
+    <h2>الأوفلاين وسجل الاختبارات</h2>
+    <p id="of"></p>
+    <ul id="hl"></ul>
+    <div class="row"><button class="o" onclick="NC.clr()">مسح السجل</button><button onclick="NC.out()">خروج</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var ST={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+var NC=window.NC={};
+// قاعدة البيانات المشتركة (Supabase): اكتبي الرابط والمفتاح العام هنا. لو فاضيين الموقع بيشتغل محليًا.
+var SB_URL="",SB_KEY="";
+function ON(){return !!(SB_URL&&SB_KEY)}
+function sb(m,t,q,b){
+  return fetch(SB_URL+"/rest/v1/"+t+(q||""),{method:m,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:b?JSON.stringify(b):undefined})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return m==="GET"?r.json():null});
+}
+var SH={r:null,t:null,p:null};
+function load(){
+  if(!ON()||!navigator.onLine)return Promise.resolve();
+  return Promise.all([sb("GET","reports","?select=gov&limit=10000"),sb("GET","tests","?select=speed,gov,co&order=created_at.desc&limit=5000"),sb("GET","problems","?select=name,solution&order=created_at.desc&limit=300")])
+  .then(function(a){var c={};a[0].forEach(function(x){c[x.gov]=(c[x.gov]||0)+1});SH.r=c;SH.t=a[1];SH.p=a[2]})
+  .catch(function(){})
+  .then(function(){map();cmp();sel($("ds").selectedIndex)});
+}
+var G="القاهرة,الجيزة,الإسكندرية,القليوبية,الشرقية,الدقهلية,الغربية,المنوفية,البحيرة,كفر الشيخ,دمياط,بورسعيد,الإسماعيلية,السويس,شمال سيناء,جنوب سيناء,الفيوم,بني سويف,المنيا,أسيوط,سوهاج,قنا,الأقصر,أسوان,البحر الأحمر,الوادي الجديد,مطروح".split(",");
+var CO=["WE","Orange","Vodafone"];
+var DV=[{n:"موبايل أحمد",st:1},{n:"لابتوب استر",st:0},{n:"موبايل ماما",st:0}];
+var D=[
+"النت بطيء|افصل الراوتر 30 ثانية وشغّله تاني|اقفل التحميلات والأجهزة اللي مش مستخدمة|قرّب من الراوتر وجرّب اختبار السرعة",
+"النت بيقطع|اتأكد إن كابل الخط والكهربا مثبتين كويس|أعد تشغيل الراوتر وانتظر دقيقتين|لو القطع استمر، كلّم الشركة واطلب فحص الخط",
+"الواي فاي مش ظاهر|اتأكد إن الواي فاي شغال من زرار الراوتر|فعّل الواي فاي في موبايلك وأعد البحث|أعد ضبط الراوتر بزرار الريسيت",
+"يوتيوب بيقطع|قلّل جودة الفيديو لـ 480p|اقفل التطبيقات اللي بتحمّل في الخلفية|جرّب شبكة 5GHz أو قرّب من الراوتر",
+"لمبة حمرا|اللمبة الحمرا غالبًا يعني الخط مفصول، افحص الكابل|افصل الراوتر دقيقة وشغّله|لو فضلت حمرا، بلّغ الشركة",
+"متصل بدون نت|أعد تشغيل الراوتر والجهاز|اتأكد إن باقتك لسه فيها رصيد|جرّب DNS مثل 8.8.8.8 أو كلّم الشركة",
+"بيبطأ بالليل|الزحمة بالليل شائعة، اعمل اختبار في أوقات مختلفة|اقفل الأجهزة الزايدة والتحديثات التلقائية|لو متكرر، اشتكي للشركة بسجل الاختبارات",
+"بنج عالي|استخدم كابل بدل الواي فاي للألعاب|اقفل التحميلات أثناء اللعب|غيّر قناة الواي فاي أو قرّب من الراوتر",
+"نسيت الباسورد|دوّر على الاستيكر ورا الراوتر، غالبًا عليه الباسورد|ادخل صفحة الراوتر 192.168.1.1 وغيّره|أو اعمل ريسيت واضبط الراوتر من جديد",
+"بيسخن|حطه في مكان مفتوح بعيد عن الشمس|متحطش حاجة فوقه وامسح التراب|لو السخونة شديدة، غيّر الراوتر أو اطلب صيانة",
+"أوض بعيدة|حط الراوتر في نص البيت وفي مكان عالي|استخدم مقوّي إشارة أو نظام Mesh|وصّل راوتر تاني بكابل في الأوضة البعيدة"
+].map(function(s){return s.split("|")});
+
+function fd(t){try{return new Date(t).toLocaleString("ar-EG")}catch(e){return ""}}
+
+NC.show=function(id){
+  document.querySelectorAll(".s").forEach(function(e){e.classList.toggle("on",e.id===id)});
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("o",b.getAttribute("data-t")!==id)});
+};
+
+NC.login=function(){
+  var e=$("em").value.trim().toLowerCase(),p=$("pw").value;
+  if(e==="ester@gmail.com"&&p==="123456"){ST.set("nc_in",1);$("le").textContent="";enter()}
+  else{$("le").textContent="البريد أو كلمة المرور غلط. جرّب تاني."}
+};
+NC.out=function(){ST.set("nc_in",0);$("pw").value="";$("ap").style.display="none";$("lg").style.display="block"};
+
+var busy=false;
+NC.test=async function(){
+  if(busy)return;
+  if(!navigator.onLine){$("sx").textContent="مفيش نت دلوقتي. الاختبار محتاج اتصال بالإنترنت.";return}
+  busy=true;$("tb").disabled=true;$("sv").textContent="...";$("sx").textContent="";$("sb").style.width="0";
+  var got=0,tot=25e6,t0=performance.now(),ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},10000);
+  try{
+    var r=await fetch("https://speed.cloudflare.com/__down?bytes="+tot+"&r="+Date.now(),{cache:"no-store",signal:ctl.signal});
+    var rd=r.body.getReader();
+    for(;;){var x=await rd.read();if(x.done)break;got+=x.value.length;$("sb").style.width=Math.min(100,got/tot*100)+"%"}
+  }catch(e){}
+  clearTimeout(to);
+  var sec=(performance.now()-t0)/1000;
+  if(got<500000){$("sv").textContent="--";$("sx").textContent="مقدرتش أقيس السرعة. اتأكدي من النت وجرّبي تاني.";}
+  else{
+    var s=(got*8/1e6/sec).toFixed(1);
+    $("sv").textContent=s+" ميجا";$("sx").textContent=vd(s);
+    var h=ST.get("nc_h",[]);h.unshift({s:s,t:Date.now(),g:Number($("tg").value),c:Number($("tc").value)});
+    ST.set("nc_h",h.slice(0,200));hist();cmp();
+    if(ON()&&navigator.onLine)sb("POST","tests","",{speed:Number(s),gov:Number($("tg").value),co:Number($("tc").value)}).then(load).catch(function(){});
+  }
+  busy=false;$("tb").disabled=false;
+};
+function lv(s){s=Number(s);return s<10?"ضعيفة":s<30?"متوسطة":"كويسة"}
+function vd(s){
+  s=Number(s);
+  if(s<10)return "سرعتك ضعيفة: كفاية تصفح وواتساب بس، والفيديو ممكن يقطع. جرّب قسم التشخيص.";
+  if(s<30)return "سرعتك متوسطة: كويسة لليوتيوب والمذاكرة أونلاين على جهاز أو اتنين.";
+  return "سرعتك كويسة: تكفي مكالمات الفيديو والمشاهدة وأكتر من جهاز مع بعض.";
+}
+function hist(){
+  var h=ST.get("nc_h",[]);
+  $("hl").innerHTML=h.length?h.slice(0,30).map(function(x){return "<li>"+Number(x.s)+" ميجا ("+lv(x.s)+")"+(CO[x.c]?" - "+CO[x.c]:"")+(G[x.g]?" - "+G[x.g]:"")+" - "+fd(x.t)+"</li>"}).join(""):"<li>لسه مفيش اختبارات. ابدأ اختبار السرعة.</li>";
+}
+NC.clr=function(){ST.set("nc_h",[]);hist();cmp()};
+
+function all(){
+  var p=SH.p?SH.p.map(function(x){return {n:x.name,s:x.solution}}):ST.get("nc_p",[]);
+  return D.concat(Array.isArray(p)?p.map(function(x){return [String(x.n),String(x.s||"لسه مفيش حل مضاف. اختبر السرعة وكلّم الشركة لو المشكلة استمرت.")]}):[]);
+}
+function sel(k){
+  var a=all(),el=$("ds");el.innerHTML="";
+  a.forEach(function(d,i){var o=document.createElement("option");o.value=i;o.textContent=d[0];el.appendChild(o)});
+  el.value=String(Math.max(0,Math.min(k||0,a.length-1)));NC.dg();ptab();
+}
+NC.dg=function(){
+  var a=all(),d=a[Number($("ds").value)]||a[0],l=$("dl");l.innerHTML="";
+  d.slice(1).forEach(function(t){var li=document.createElement("li");li.textContent=t;l.appendChild(li)});
+};
+function ptab(){
+  var t=$("pt"),a=all(),n=D.length;t.innerHTML="";
+  var h=t.insertRow();
+  ["المشكلة","الحل",""].forEach(function(x){var c=document.createElement("th");c.textContent=x;h.appendChild(c)});
+  a.forEach(function(d,i){
+    var r=t.insertRow();r.insertCell().textContent=d[0];r.insertCell().textContent=d[1];
+    var c=r.insertCell();
+    if(i>=n&&!SH.p){var b=document.createElement("button");b.className="o";b.textContent="حذف";b.onclick=function(){NC.pdel(i-n)};c.appendChild(b)}
+  });
+}
+NC.padd=function(){
+  var n=$("pn").value.trim().slice(0,60),s=$("ps").value.trim().slice(0,120);
+  if(!n){$("pm").textContent="اكتب المشكلة الأول.";return}
+  if(all().some(function(d){return d[0]===n})){$("pm").textContent="المشكلة دي موجودة بالفعل.";return}
+  var p=ST.get("nc_p",[]);if(!Array.isArray(p))p=[];
+  p.push({n:n,s:s});ST.set("nc_p",p);
+  if(ON()&&navigator.onLine)sb("POST","problems","",{name:n,solution:s}).then(load).catch(function(){});
+  $("pn").value="";$("ps").value="";$("pm").textContent="تمت إضافة المشكلة للجدول.";
+  sel(D.length+p.length-1);
+};
+NC.pdel=function(i){
+  var p=ST.get("nc_p",[]);
+  if(Array.isArray(p)){p.splice(i,1);ST.set("nc_p",p)}
+  sel(0);
+};
+
+function map(){
+  var r=SH.r||ST.get("nc_r",{});
+  $("mg").innerHTML=G.map(function(g,i){return '<div class="i"><b>'+g+'</b><p>'+(r[i]||0)+' بلاغ</p><button onclick="NC.rep('+i+')">بلّغ عن عطل</button></div>'}).join("");
+}
+NC.rep=function(i){
+  var r=ST.get("nc_r",{});r[i]=(r[i]||0)+1;ST.set("nc_r",r);
+  if(SH.r)SH.r[i]=(SH.r[i]||0)+1;
+  map();
+  if(ON()&&navigator.onLine)sb("POST","reports","",{gov:i}).catch(function(){});
+};
+
+function num(){
+  var n=($("wn").value||"").replace(/\D/g,"");
+  if(/^01\d{9}$/.test(n))n="2"+n;
+  return /^201\d{9}$/.test(n)?n:"";
+}
+NC.wsave=function(){
+  var n=num();
+  if(!n){$("wm").textContent="اكتب رقم موبايل مصري صحيح، مثل 01012345678.";return}
+  ST.set("nc_w",n);$("wm").textContent="تم حفظ الرقم.";
+};
+NC.wopen=function(){
+  var n=ST.get("nc_w","");
+  if(!n){$("wm").textContent="احفظ الرقم الأول.";return}
+  if(!navigator.onLine){$("wm").textContent="واتساب محتاج نت. الرقم محفوظ، ابعتي أول ما النت يرجع.";return}
+  window.open("https://wa.me/"+n+"?text="+encodeURIComponent("تنبيه من نت كير: في مشكلة في الإنترنت."),"_blank");
+};
+
+function bill(){
+  var d=ST.get("nc_b","");
+  if(!d){$("bm").textContent="مفيش تاريخ محفوظ.";return}
+  var t=new Date(d+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);
+  var k=Math.round((t-n)/864e5);
+  $("bm").textContent=isNaN(k)?"التاريخ غير صحيح.":k>0?"باقي "+k+" يوم على الفاتورة.":k===0?"الفاتورة النهارده!":"الفاتورة فاتت من "+(-k)+" يوم.";
+}
+NC.bsave=function(){
+  var d=$("bd").value;
+  if(!d){$("bm").textContent="اختار التاريخ الأول.";return}
+  ST.set("nc_b",d);bill();
+};
+
+function dev(){
+  var d=ST.get("nc_d",null);
+  if(!Array.isArray(d)||!d.length||typeof d[0]!=="object"){
+    var old=Array.isArray(d)?d:[];
+    d=DV.map(function(x,k){return {n:x.n,st:x.st,on:old[k]===0?0:1}});
+    ST.set("nc_d",d);
+  }
+  return d;
+}
+function par(){
+  var s=dev(),m=ST.get("nc_m",0),box=$("pd");
+  box.innerHTML="";
+  s.forEach(function(x,i){
+    var r=document.createElement("div");r.className="dv";
+    var b=document.createElement("b");b.textContent=x.n+(x.st?" (مذاكرة)":"");
+    var t=document.createElement("button");t.textContent=x.on?"شغال":"مقفول";if(!x.on)t.className="o";
+    t.onclick=function(){NC.tg(i)};
+    var d=document.createElement("button");d.className="o";d.textContent="حذف";d.onclick=function(){NC.del(i)};
+    var w=document.createElement("span");w.className="row";w.style.marginTop="0";
+    w.appendChild(t);w.appendChild(d);r.appendChild(b);r.appendChild(w);box.appendChild(r);
+  });
+  $("sm").textContent=m?"إيقاف وضع المذاكرة":"تشغيل وضع المذاكرة";
+}
+NC.tg=function(i){var s=dev();if(s[i]){s[i].on=s[i].on?0:1;ST.set("nc_d",s);par()}};
+NC.del=function(i){var s=dev();s.splice(i,1);ST.set("nc_d",s);par()};
+NC.add=function(){
+  var n=$("dn").value.trim().slice(0,30);
+  if(!n){$("dm").textContent="اكتب اسم الجهاز الأول.";return}
+  var s=dev();
+  if(s.some(function(x){return x.n===n})){$("dm").textContent="الجهاز ده موجود بالفعل.";return}
+  s.push({n:n,st:$("dk").checked?1:0,on:1});ST.set("nc_d",s);
+  $("dn").value="";$("dm").textContent="تمت إضافة الجهاز.";par();
+};
+NC.study=function(){
+  var m=ST.get("nc_m",0)?0:1,s=dev();
+  s.forEach(function(x){if(x.st)x.on=m?0:1});
+  ST.set("nc_m",m);ST.set("nc_d",s);par();
+};
+
+function net(){
+  var o=navigator.onLine;
+  $("of").textContent=o?"أنت متصل بالإنترنت.":"أنت أوفلاين. الموقع شغال وبياناتك محفوظة على جهازك.";
+  $("bg").textContent=o?"متصل":"أوفلاين";
+}
+window.addEventListener("online",function(){net();load()});
+window.addEventListener("offline",net);
+
+function fillT(){
+  var g=$("tg"),c=$("tc");if(g.options.length)return;
+  G.forEach(function(x,i){var o=document.createElement("option");o.value=i;o.textContent=x;g.appendChild(o)});
+  CO.forEach(function(x,i){var o=document.createElement("option");o.value=i;o.textContent="شركتي: "+x;c.appendChild(o)});
+}
+function cmp(){
+  var h=ST.get("nc_h",[]),t=$("ct"),a={},any=false;t.innerHTML="";
+  (SH.t?SH.t.map(function(x){return {g:x.gov,c:x.co,s:x.speed}}):h).forEach(function(x){if(G[x.g]&&CO[x.c]){var k=x.g+"_"+x.c;(a[k]=a[k]||[]).push(Number(x.s))}});
+  var r=t.insertRow();["المحافظة"].concat(CO,["الأفضل"]).forEach(function(x){var c=document.createElement("th");c.textContent=x;r.appendChild(c)});
+  G.forEach(function(g,i){
+    var v=CO.map(function(c,j){var l=a[i+"_"+j];return l?l.reduce(function(p,q){return p+q},0)/l.length:null});
+    var none=v.every(function(x){return x===null}),b=2;
+    if(!none){b=0;v.forEach(function(x,j){if(x!==null&&(v[b]===null||x>v[b]))b=j})}
+    var w=t.insertRow();w.insertCell().textContent=g;
+    v.forEach(function(x){w.insertCell().textContent=x===null?"-":x.toFixed(1)});
+    w.insertCell().textContent=none?"-":CO[b];
+  });
+}
+function render(){
+  fillT();sel(0);map();hist();cmp();par();net();bill();
+  $("wn").value=ST.get("nc_w","").replace(/^2/,"0");
+  $("bd").value=ST.get("nc_b","");
+}
+function enter(){$("lg").style.display="none";$("ap").style.display="block";render();NC.show("sp");load()}
+
+try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){})}}catch(e){}
+if(ST.get("nc_in",0))enter();
+})();
+</script>
+</body>
+</html>
